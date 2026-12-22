@@ -1,0 +1,125 @@
+# ----------------------------------
+# Tic-Tac-Toe Game
+# Beginner Version
+# ----------------------------------
+
+# Display the board
+def display_board(board):
+    print()
+    print(f" {board[0]} | {board[1]} | {board[2]}")
+    print("---+---+---")
+    print(f" {board[3]} | {board[4]} | {board[5]}")
+    print("---+---+---")
+    print(f" {board[6]} | {board[7]} | {board[8]}")
+    print()
+
+
+# Get a player's move
+def player_move(board, current_player):
+
+    while True:
+
+        try:
+            position = int(
+                input(f"Player {current_player}, choose a position (0-8): ")
+            )
+
+            # Check if position is valid
+            if position < 0 or position > 8:
+                print("Please enter a number between 0 and 8.")
+                continue
+
+            # Check if square is available
+            if board[position] != " ":
+                print("That square is already taken.")
+                continue
+
+            # Place the player's symbol
+            board[position] = current_player
+            break
+
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+
+# Check if a player has won
+def check_winner(board):
+
+    winning_combinations = [
+        [0, 1, 2],  # Top row
+        [3, 4, 5],  # Middle row
+        [6, 7, 8],  # Bottom row
+        [0, 3, 6],  # Left column
+        [1, 4, 7],  # Middle column
+        [2, 5, 8],  # Right column
+        [0, 4, 8],  # Diagonal
+        [2, 4, 6]   # Diagonal
+    ]
+
+    for combo in winning_combinations:
+
+        a, b, c = combo
+
+        if board[a] == board[b] == board[c] and board[a] != " ":
+            return board[a]
+
+    return None
+
+
+# Play one game
+def play_game():
+
+    # Create a fresh board
+    board = [" " for _ in range(9)]
+
+    current_player = "X"
+
+    for turn in range(9):
+
+        display_board(board)
+
+        player_move(board, current_player)
+
+        winner = check_winner(board)
+
+        if winner:
+            display_board(board)
+            print(f"\n🎉 Player {winner} wins!")
+            return
+
+        # Switch players
+        if current_player == "X":
+            current_player = "O"
+        else:
+            current_player = "X"
+
+    # If nobody wins after 9 moves
+    display_board(board)
+    print("\nIt's a draw!")
+
+
+# Main program
+if __name__ == "__main__":
+
+    print("=" * 40)
+    print("Welcome to a new round of Tic-Tac-Toe!")
+    print("=" * 40)
+
+    play_again = "yes"
+
+    while play_again.lower() == "yes":
+
+        play_game()
+
+        while True:
+
+            play_again = input(
+                "\nWould you like to start again? (yes/no): "
+            ).lower()
+
+            if play_again in ["yes", "no"]:
+                break
+
+            print("Please enter 'yes' or 'no'.")
+
+    print("\nThanks for playing Tic-Tac-Toe! 👋")
